@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Подбор — Подбор литературы{% endblock %}
+{% block content %}
+<h1>Подбор книги</h1>
+<p class="muted">Все поля предзаполнены вашими последними предпочтениями. Измените что нужно и нажмите «Подобрать».</p>
+
+<form method="post" action="/recommendations">
+    <h2>Веса критериев</h2>
+    <label>Жанр: <input type="number" name="genre_weight" min="0" max="5" value="{{ prefs.weights.genre }}"></label>
+    <label>Язык оригинала: <input type="number" name="language_weight" min="0" max="5" value="{{ prefs.weights.language }}"></label>
+    <label>Объём: <input type="number" name="volume_weight" min="0" max="5" value="{{ prefs.weights.volume }}"></label>
+    <label>Сложность языка: <input type="number" name="complexity_weight" min="0" max="5" value="{{ prefs.weights.complexity }}"></label>
+    <label>Цель чтения: <input type="number" name="purpose_weight" min="0" max="5" value="{{ prefs.weights.purpose }}"></label>
+    <label>Год публикации: <input type="number" name="year_weight" min="0" max="5" value="{{ prefs.weights.year }}"></label>
+
+    <h2>Жанры</h2>
+    {% for g in genres %}
+        <label><input type="checkbox" name="genre_ids" value="{{ g.id }}"
+            {% if g.id in prefs.genre_ids %}checked{% endif %}> {{ g.name }}</label>
+    {% endfor %}
+
+    <h2>Языки оригинала</h2>
+    {% for l in languages %}
+        <label><input type="checkbox" name="language_ids" value="{{ l.id }}"
+            {% if l.id in prefs.language_ids %}checked{% endif %}> {{ l.name }}</label>
+    {% endfor %}
+
+    <h2>Цели чтения</h2>
+    {% for p in purposes %}
+        <label><input type="checkbox" name="purpose_ids" value="{{ p.id }}"
+            {% if p.id in prefs.purpose_ids %}checked{% endif %}> {{ p.name }}</label>
+    {% endfor %}
+
+    <h2>Параметры подбора</h2>
+    <label>Страниц от: <input type="number" name="min_pages" value="{{ prefs.selection.min_pages }}"></label>
+    <label>Страниц до: <input type="number" name="max_pages" value="{{ prefs.selection.max_pages }}"></label>
+    <label>Целевая сложность (0–10): <input type="number" name="target_complexity" min="0" max="10" value="{{ prefs.selection.target_complexity }}"></label>
+    <label>Год от: <input type="number" name="min_year" value="{{ prefs.selection.min_year }}"></label>
+    <label>Год до: <input type="number" name="max_year" value="{{ prefs.selection.max_year }}"></label>
+
+    <button type="submit">Подобрать</button>
+</form>
+{% endblock %}

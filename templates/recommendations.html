@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Рекомендации — Подбор литературы{% endblock %}
+{% block content %}
+<h1>Рекомендации</h1>
+
+{% if warning %}
+<div class="card" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+    <p style="margin: 0;">⚠️ {{ warning }}</p>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2 style="margin-top: 0;">Параметры подбора</h2>
+    <p>
+        <strong>Страниц:</strong> {{ params.min_pages }}–{{ params.max_pages }} &middot;
+        <strong>Сложность:</strong> {{ params.target_complexity }}/10 &middot;
+        <strong>Годы:</strong> {{ params.min_year }}–{{ params.max_year }}
+    </p>
+    <p>
+        <strong>Жанры:</strong>
+        {% if params.genres %}
+            {% for g in params.genres %}<span class="tag">{{ g }}</span>{% endfor %}
+        {% else %}
+            <span class="muted">не выбраны</span>
+        {% endif %}
+    </p>
+    <p>
+        <strong>Языки:</strong>
+        {% if params.languages %}
+            {% for l in params.languages %}<span class="tag">{{ l }}</span>{% endfor %}
+        {% else %}
+            <span class="muted">не выбраны</span>
+        {% endif %}
+    </p>
+    <p>
+        <strong>Цели:</strong>
+        {% if params.purposes %}
+            {% for p in params.purposes %}<span class="tag">{{ p }}</span>{% endfor %}
+        {% else %}
+            <span class="muted">не выбраны</span>
+        {% endif %}
+    </p>
+</div>
+
+<table>
+    <tr>
+        <th>Место</th>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Год</th>
+        <th>Страниц</th>
+        <th>Язык оригинала</th>
+        <th>Жанр</th>
+        <th></th>
+    </tr>
+    {% for item in ranking %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.title }}</td>
+        <td>{{ item.author }}</td>
+        <td>{{ item.year }}</td>
+        <td>{{ item.pages }}</td>
+        <td>{{ item.languages|join(", ") }}</td>
+        <td>{{ item.genres|join(", ") }}</td>
+        <td>
+            <form method="post" action="/favorites/add/{{ item.id }}" style="display: inline;">
+                <button type="submit" class="btn-small">В избранное</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="margin-top: 20px;">
+    <a href="/select">← Новый подбор</a> &middot;
+    <a href="/profile">Профиль</a>
+</p>
+{% endblock %}

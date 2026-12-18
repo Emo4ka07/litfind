@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Профиль — Подбор литературы{% endblock %}
+{% block content %}
+<h1>Профиль</h1>
+{% if saved %}<p class="success">Сохранено.</p>{% endif %}
+
+<div class="card">
+    <h2 style="margin-top: 0;">{{ username }}</h2>
+    <p class="muted">Зарегистрирован: {{ created_at }}</p>
+</div>
+
+<div class="card">
+    <h2 style="margin-top: 0;">Мои предпочтения</h2>
+
+    <h3>Веса критериев</h3>
+    <table>
+        <tr><th>Критерий</th><th>Вес</th></tr>
+        <tr><td>Жанр</td><td>{{ prefs.weights.genre }}</td></tr>
+        <tr><td>Язык оригинала</td><td>{{ prefs.weights.language }}</td></tr>
+        <tr><td>Объём</td><td>{{ prefs.weights.volume }}</td></tr>
+        <tr><td>Сложность языка</td><td>{{ prefs.weights.complexity }}</td></tr>
+        <tr><td>Цель чтения</td><td>{{ prefs.weights.purpose }}</td></tr>
+        <tr><td>Год публикации</td><td>{{ prefs.weights.year }}</td></tr>
+    </table>
+
+    <h3>Выбранные жанры</h3>
+    <p>
+        {% if genre_names %}
+            {% for name in genre_names %}<span class="tag">{{ name }}</span>{% endfor %}
+        {% else %}
+            <span class="muted">Не выбраны</span>
+        {% endif %}
+    </p>
+
+    <h3>Языки оригинала</h3>
+    <p>
+        {% if language_names %}
+            {% for name in language_names %}<span class="tag">{{ name }}</span>{% endfor %}
+        {% else %}
+            <span class="muted">Не выбраны</span>
+        {% endif %}
+    </p>
+
+    <h3>Цели чтения</h3>
+    <p>
+        {% if purpose_names %}
+            {% for name in purpose_names %}<span class="tag">{{ name }}</span>{% endfor %}
+        {% else %}
+            <span class="muted">Не выбраны</span>
+        {% endif %}
+    </p>
+
+    <p class="muted">Чтобы изменить предпочтения, выполните новый подбор — значения сохранятся автоматически.</p>
+</div>
+
+{% if prefs.selection %}
+<div class="card">
+    <h2 style="margin-top: 0;">Последний подбор</h2>
+    <p class="muted">Дата: {{ prefs.selection.created_at }}</p>
+    <p>
+        Страниц: {{ prefs.selection.min_pages }}–{{ prefs.selection.max_pages }} &middot;
+        Сложность: {{ prefs.selection.target_complexity }}/10 &middot;
+        Годы: {{ prefs.selection.min_year }}–{{ prefs.selection.max_year }}
+    </p>
+    <form method="post" action="/recommendations" style="display: inline;">
+        <input type="hidden" name="genre_weight" value="{{ prefs.weights.genre }}">
+        <input type="hidden" name="language_weight" value="{{ prefs.weights.language }}">
+        <input type="hidden" name="volume_weight" value="{{ prefs.weights.volume }}">
+        <input type="hidden" name="complexity_weight" value="{{ prefs.weights.complexity }}">
+        <input type="hidden" name="purpose_weight" value="{{ prefs.weights.purpose }}">
+        <input type="hidden" name="year_weight" value="{{ prefs.weights.year }}">
+        {% for gid in prefs.genre_ids %}
+        <input type="hidden" name="genre_ids" value="{{ gid }}">
+        {% endfor %}
+        {% for lid in prefs.language_ids %}
+        <input type="hidden" name="language_ids" value="{{ lid }}">
+        {% endfor %}
+        {% for pid in prefs.purpose_ids %}
+        <input type="hidden" name="purpose_ids" value="{{ pid }}">
+        {% endfor %}
+        <input type="hidden" name="min_pages" value="{{ prefs.selection.min_pages }}">
+        <input type="hidden" name="max_pages" value="{{ prefs.selection.max_pages }}">
+        <input type="hidden" name="target_complexity" value="{{ prefs.selection.target_complexity }}">
+        <input type="hidden" name="min_year" value="{{ prefs.selection.min_year }}">
+        <input type="hidden" name="max_year" value="{{ prefs.selection.max_year }}">
+        <button type="submit">Открыть результат</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2 style="margin-top: 0;">Избранное</h2>
+    {% if favorites %}
+    <table>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Год</th>
+            <th>Страниц</th>
+            <th></th>
+        </tr>
+        {% for book in favorites %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>{{ book.pages }}</td>
+            <td>
+                <form method="post" action="/favorites/remove/{{ book.id }}" style="display: inline;">
+                    <button type="submit" class="btn-danger btn-small">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="muted">Пока пусто. Добавляйте книги из рекомендаций.</p>
+    {% endif %}
+</div>
+{% endblock %}

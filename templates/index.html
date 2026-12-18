@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Главная — Подбор литературы{% endblock %}
+{% block content %}
+<h1>Система поддержки принятия решений для выбора художественной литературы</h1>
+
+<p>Интеллектуальный помощник читателя, который ранжирует книги по шести критериям с помощью метода многокритериального анализа PROMETHEE.</p>
+
+<div class="card">
+    <h2 style="margin-top: 0;">Как это работает</h2>
+    <ol style="line-height: 1.8;">
+        <li><strong>Укажите предпочтения.</strong> Выберите любимые жанры, языки и цели чтения, задайте вес каждому из шести критериев.</li>
+        <li><strong>Задайте параметры.</strong> Определите желаемый объём, сложность текста и период публикации.</li>
+        <li><strong>Получите ранжированный список.</strong> Метод PROMETHEE сравнивает все книги попарно по каждому критерию и выстраивает их от наиболее подходящих к менее подходящим.</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2 style="margin-top: 0;">Шесть критериев оценки</h2>
+    <p>
+        <span class="tag">Жанр</span>
+        <span class="tag">Язык оригинала</span>
+        <span class="tag">Объём</span>
+        <span class="tag">Сложность</span>
+        <span class="tag">Цель чтения</span>
+        <span class="tag">Год публикации</span>
+    </p>
+</div>
+
+<div class="card">
+    <h2 style="margin-top: 0;">В базе сейчас</h2>
+    <p>
+        <strong>{{ stats.books }}</strong> книг &middot;
+        <strong>{{ stats.genres }}</strong> жанров &middot;
+        <strong>{{ stats.users }}</strong> пользователей
+    </p>
+</div>
+
+{% if user_id %}
+    <p style="margin-top: 25px;">
+        <a href="/select"><button>Начать подбор</button></a>
+        <a href="/profile"><button class="btn-secondary">Мой профиль</button></a>
+    </p>
+{% else %}
+    <p style="margin-top: 25px;">
+        <a href="/register"><button>Зарегистрироваться</button></a>
+        <a href="/login"><button class="btn-secondary">Войти</button></a>
+    </p>
+{% endif %}
+{% endblock %}

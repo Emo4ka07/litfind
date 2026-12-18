@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Подбор литературы{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px 15px; background: #f5f5f5; color: #333; }
+        nav { background: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 20px; align-items: center; }
+        nav a { text-decoration: none; color: #555; font-weight: 500; }
+        nav a:hover { color: #000; }
+        nav .brand { font-weight: 700; font-size: 1.1em; color: #2c3e50; margin-right: auto; }
+        .content { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; color: #2c3e50; }
+        h2 { color: #34495e; margin-top: 25px; }
+        label { display: block; margin-top: 10px; }
+        input[type=number], input[type=text], input[type=password] { padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; }
+        input[type=number] { width: 100px; }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 15px; font-size: 1em; }
+        button:hover { background: #2980b9; }
+        .error { color: #e74c3c; }
+        .success { color: #27ae60; }
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background: #f8f9fa; }
+        tr:hover { background: #f8f9fa; }
+        .tag { display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 10px; border-radius: 12px; font-size: 0.85em; margin: 2px; }
+        .card { background: #f8f9fa; border-radius: 6px; padding: 15px; margin-top: 15px; }
+        .btn-small { padding: 4px 10px; font-size: 0.85em; margin-top: 0; }
+        .btn-danger { background: #e74c3c; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-secondary { background: #95a5a6; }
+        .btn-secondary:hover { background: #7f8c8d; }
+        .muted { color: #7f8c8d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/" class="brand">📚 Подбор литературы</a>
+    {% if user_id %}
+        <a href="/select">Подбор</a>
+        <a href="/profile">Профиль</a>
+        <a href="/logout">Выход</a>
+    {% else %}
+        <a href="/login">Вход</a>
+        <a href="/register">Регистрация</a>
+    {% endif %}
+</nav>
+<div class="content">
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>
